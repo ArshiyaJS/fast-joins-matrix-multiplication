@@ -38,6 +38,11 @@ set(FJ_CORE_SOURCES
     cpp/src/debug_algorithms.cpp
 )
 
+# --- Every algorithm branch drops its file in cpp/src/algorithms/ and it is
+#     picked up here (a glob, so parallel branches never conflict on this list) ---
+file(GLOB FJ_ALGORITHM_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cpp/src/algorithms/*.cpp)
+list(APPEND FJ_CORE_SOURCES ${FJ_ALGORITHM_SOURCES})
+
 if(WIN32)
     list(APPEND FJ_CORE_SOURCES
         cpp/src/platform/memory_windows.cpp
