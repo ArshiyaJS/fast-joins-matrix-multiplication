@@ -34,6 +34,13 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "FJ_ASAN": "ON", "FJ_NATIVE_ARCH": "OFF" }
     },
     {
+      "name": "win-msvc-asan",
+      "displayName": "Windows MSVC Debug + ASan (native tester; clang 19's ASan cannot hook this Windows build)",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl", "CMAKE_BUILD_TYPE": "Debug", "FJ_ASAN": "ON", "FJ_NATIVE_ARCH": "OFF" }
+    },
+    {
       "name": "linux-base",
       "hidden": true,
       "inherits": "base",
@@ -55,6 +62,7 @@
   "buildPresets": [
     { "name": "win-clangcl-release", "configurePreset": "win-clangcl-release" },
     { "name": "win-clangcl-debug", "configurePreset": "win-clangcl-debug" },
+    { "name": "win-msvc-asan", "configurePreset": "win-msvc-asan" },
     { "name": "linux-release", "configurePreset": "linux-release" },
     { "name": "linux-debug", "configurePreset": "linux-debug" }
   ]

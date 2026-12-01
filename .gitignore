@@ -19,3 +19,6 @@ vcpkg_installed/
 
 # Generated datasets (reproducible from the seed and manifest)
 data/generated/
+
+# Correctness report (regenerated on every pytest run)
+results/testing/

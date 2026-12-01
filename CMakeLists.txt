@@ -139,6 +139,34 @@ target_compile_definitions(_fjcore PRIVATE
 
 install(TARGETS _fjcore DESTINATION fastjoins)
 
+# ==========================================================================
+# 6. Native Differential Tester (no Python, so ASan runs on Windows too)
+# ==========================================================================
+option(FJ_BUILD_NATIVE_TESTS "Build the native differential tester" ON)
+if(FJ_BUILD_NATIVE_TESTS AND NOT SKBUILD)
+    enable_testing()
+    add_executable(fj_native_differential cpp/tests/native_differential.cpp)
+    target_link_libraries(fj_native_differential PRIVATE fj_core)
+    add_test(NAME native_differential COMMAND fj_native_differential 500)
+
+    # --- runtime DLLs next to the executable ---
+    if(WIN32 AND FJ_HAVE_OPENMP AND FJ_LIBOMP_DLL)
+        add_custom_command(TARGET fj_native_differential POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FJ_LIBOMP_DLL}" $<TARGET_FILE_DIR:fj_native_differential>)
+    endif()
+    if(WIN32 AND FJ_ASAN)
+        # clang-cl keeps the ASan DLL in its lib dir; MSVC keeps it next to cl.exe
+        if(FJ_ASAN_LIB_DIR)
+            set(FJ_ASAN_DLL "${FJ_ASAN_LIB_DIR}/clang_rt.asan_dynamic-x86_64.dll")
+        else()
+            get_filename_component(FJ_CL_DIR "${CMAKE_CXX_COMPILER}" DIRECTORY)
+            set(FJ_ASAN_DLL "${FJ_CL_DIR}/clang_rt.asan_dynamic-x86_64.dll")
+        endif()
+        add_custom_command(TARGET fj_native_differential POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FJ_ASAN_DLL}" $<TARGET_FILE_DIR:fj_native_differential>)
+    endif()
+endif()
+
 # --- libomp.dll must sit next to the module so Windows can load it ---
 if(FJ_HAVE_OPENMP AND FJ_LIBOMP_DLL)
     install(FILES "${FJ_LIBOMP_DLL}" DESTINATION fastjoins)
