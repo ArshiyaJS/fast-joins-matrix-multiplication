@@ -52,7 +52,8 @@ def run(
 
     Returns (result, diagnostics):
         count       -> int
-        materialise -> DataFrame (or the raw row-id / binding arrays if decode=False)
+        materialise -> DataFrame (or, with decode=False, the raw arrays: binary row ids are
+                       positions in df1 / df2, multiway bindings stay int64-encoded)
         factorised  -> DataFrame with a '_multiplicity' column
     """
     plan = plan or {}
@@ -97,7 +98,12 @@ def run(
     if raw["mode"] == "count":
         result: Any = int(raw["count"])
     elif not decode:
+        # --- raw arrays; binary row ids mapped back to positions in df1 / df2 ---
         result = raw
+        if kind == "binary":
+            columns = raw["columns"]
+            columns["left_row"] = mapping["left_positions"][columns["left_row"]]
+            columns["right_row"] = mapping["right_positions"][columns["right_row"]]
     elif kind == "binary":
         result = decode_pairs(
             relations[0], relations[1],
