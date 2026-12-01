@@ -144,7 +144,7 @@ inline void join_partition_pair(const JoinSide& left, const JoinSide& right, con
     ++stats.partitions_joined;
     GroupedHashTable table;
     table.build(build.key_cols, build.num_keys, build.rows, build.num_rows, opt.table_hasher, opt.initial_capacity,
-                table_stats);
+                table_stats, build.ids);
     probe_table(table, probe, build_is_left, sink, table_stats);
 }
 
