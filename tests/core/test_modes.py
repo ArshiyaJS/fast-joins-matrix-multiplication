@@ -42,6 +42,15 @@ def test_binary_factorised_is_rejected():
         run('_debug_nested_loop', [df1, df2], {'on': 'key'}, mode='factorised')
 
 
+def test_raw_row_ids_are_positions_in_the_inputs():
+    """Test Case 2b: decode=False returns row ids into df1/df2, even after NULL rows were dropped."""
+    df1 = pd.DataFrame({'key': [np.nan, 5.0, np.nan, 7.0]})
+    df2 = pd.DataFrame({'key': [7.0, np.nan, 5.0]})
+    raw, _ = run('_debug_nested_loop', [df1, df2], {'on': 'key'}, mode='materialise', decode=False)
+    pairs = sorted(zip(raw['columns']['left_row'].tolist(), raw['columns']['right_row'].tolist()))
+    assert pairs == [(1, 2), (3, 0)]
+
+
 # ==========================================================================
 # 2. Output Budget
 # ==========================================================================
