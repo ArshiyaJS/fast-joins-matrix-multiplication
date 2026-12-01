@@ -16,3 +16,6 @@ build/
 out/
 *.egg-info/
 vcpkg_installed/
+
+# Generated datasets (reproducible from the seed and manifest)
+data/generated/

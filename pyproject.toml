@@ -28,4 +28,5 @@ cmake.args = ["-G", "Ninja"]
 cmake.define = { CMAKE_CXX_COMPILER = "clang-cl" }
 
 [tool.pytest.ini_options]
-testpaths = ["tests/core"]
+testpaths = ["tests/core", "tests/datagen"]
+pythonpath = ["."]
