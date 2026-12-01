@@ -207,7 +207,7 @@ def multiway_cases() -> List[MultiwayCase]:
     add(MultiwayCase('cyclic_5cycle', _cycle(rng, 5, 40, 4), all_orders=True))
     k4 = [_random_rel(rng, f'K{a}{b}', [a, b], 50, 4) for a, b in itertools.combinations('ABCD', 2)]
     add(MultiwayCase('cyclic_K4', k4, all_orders=True))
-    add(MultiwayCase('cyclic_10cycle_depth', _cycle(rng, 10, 12, 2), note='recursion depth'))
+    add(MultiwayCase('cyclic_10cycle_depth', _cycle(rng, 10, 6, 2), note='recursion depth (output kept small: 12 rows per edge gives 5.4e7 bindings)'))
 
     # --- Structure edge cases ---
     add(MultiwayCase('disconnected_components', [_random_rel(rng, 'R', ['A', 'B'], 6, 3),
