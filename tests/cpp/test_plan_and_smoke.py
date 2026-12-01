@@ -35,6 +35,19 @@ def test_pairwise_plan_matches_multiway_oracle(binary_algo, shape, kw):
 # ==========================================================================
 # 2. Smoke Runner Machinery
 # ==========================================================================
+def test_oversized_multiway_count_runs_at_reduced_size():
+    """Test Case 3: A multi-way count run above the enumeration limit is re-run at a smaller N and labelled."""
+    from fastjoins.testing.smoke import smoke_one
+    ds = generate('matrix', N=200, n_B=5, z=1.0, seed=3)
+    build_manifest(ds)
+    row = smoke_one('_debug_nested_loop_multiway', 'multiway', ds, 'count', warmup=0, repeats=1,
+                    count_enumeration_limit=500)
+    assert row['status'] == 'PASS', row['reason']
+    assert row['reduced_from_N'] == 200 and row['N'] < 200
+    assert row['expected_output'] <= 500
+    assert row['size_note'].startswith('REDUCED SIZE')
+
+
 def test_smoke_runner_on_debug_join(tmp_path):
     """Test Case 2: The smoke runner times, checks and reports a small slice of the grid."""
     df = run_smoke('_debug_nested_loop', shapes=['matrix'], max_N=1_000, data_root=str(tmp_path / 'data'),

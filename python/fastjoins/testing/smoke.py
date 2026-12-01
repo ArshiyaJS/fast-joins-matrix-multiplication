@@ -38,6 +38,21 @@ def _result_bag(kind: str, result, variables: List[str], mode: str):
     return bag_from_rows(rows)
 
 
+def reduce_dataset(dataset, limit: int):
+    """Same generator parameters, N halved until the exact output size is at most `limit`."""
+    from fastjoins.datagen import build_manifest
+    keys = ('shape', 'n_B', 'z', 'density', 'k', 'seed', 'planted', 'dedupe_planted', 'duplicate_rate',
+            'null_rate', 'key_offset', 'key_sign', 'key_stride', 'key_mode')
+    config = {k: dataset.params[k] for k in keys if k in dataset.params}
+    N = dataset.params['N']
+    while True:
+        N = max(1, N // 2)
+        reduced = generate(N=N, **config)
+        build_manifest(reduced)
+        if reduced.manifest['output_size'] <= limit or N == 1:
+            return reduced
+
+
 def smoke_one(
     algo: str,
     kind: str,
@@ -49,7 +64,7 @@ def smoke_one(
     output_budget: int = 20_000_000,
     check_limit: int = 2_000_000,
     threads: int = 1,
-    count_enumeration_limit: int = 200_000_000
+    count_enumeration_limit: int = 50_000_000
 ) -> Dict[str, Any]:
     """
     Times one (dataset, mode) and checks it:
@@ -63,11 +78,15 @@ def smoke_one(
                            'N': dataset.params['N'], 'n_B': dataset.params['n_B'], 'z': dataset.params['z'],
                            'density': dataset.params['density'], 'expected_output': expected}
 
-    # --- Multi-way count mode walks every binding: skip outputs too large to enumerate ---
+    # --- Multi-way count mode walks every binding: an output too large to enumerate is
+    #     re-run on the SAME configuration with N halved until it fits (marked as reduced,
+    #     not comparable with the other rows) ---
     if kind == 'multiway' and mode == 'count' and expected > count_enumeration_limit:
-        row.update(status='SKIP', reason=f'output {expected:.3g} above count_enumeration_limit '
-                                         f'{count_enumeration_limit:.3g} (count mode enumerates every binding)')
-        return row
+        original_N = dataset.params['N']
+        dataset = reduce_dataset(dataset, count_enumeration_limit)
+        expected = int(dataset.manifest['output_size'])
+        row.update(reduced_from_N=original_N, N=dataset.params['N'], expected_output=expected,
+                   dataset=dataset.name, size_note='REDUCED SIZE - not comparable')
 
     if mode != 'count' and expected > output_budget:
         try:
@@ -217,6 +236,18 @@ def write_report(algo: str, df: pd.DataFrame, path: str, elapsed: float, params:
         lines.append("-" * 78)
         lines.append(timed.pivot_table(index=['shape', 'N'], columns='mode', values='median_total_sec',
                                        aggfunc='median').to_string(float_format=lambda x: f"{x:.4f}"))
+        lines.append("")
+
+    if 'size_note' in df.columns and df['size_note'].notna().any():
+        reduced = df[df['size_note'].notna()]
+        lines.append("-" * 78)
+        lines.append(f"Reduced-size runs ({len(reduced)}): NOT comparable with the other rows")
+        lines.append("-" * 78)
+        lines.append("  Count mode walks every binding, so these configurations were re-run with N halved")
+        lines.append("  until the exact output fitted the enumeration limit. They show correctness only.")
+        for _, r in reduced.iterrows():
+            lines.append(f"  {r['status']}  {r['dataset']}: N {int(r['reduced_from_N'])} -> {int(r['N'])}, "
+                         f"output {int(r['expected_output'])}, {r.get('median_total_sec', float('nan')):.4f}s")
         lines.append("")
 
     bad = df[df['status'] != 'PASS']
