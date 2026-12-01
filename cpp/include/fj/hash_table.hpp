@@ -38,8 +38,11 @@ class GroupedHashTable {
 public:
     // key_cols: 1 or 2 key columns of the build relation
     // rows:     which rows to insert (nullptr -> rows 0..num_rows-1)
+    // ids:      id stored for row r is ids[r] (nullptr -> r itself); lets a join run on a
+    //           temporary copy of the keys (e.g. a re-read spill run) yet emit original row ids
     void build(const std::int64_t* const* key_cols, int num_keys, const std::int64_t* rows, std::int64_t num_rows,
-               const KeyHasher& hasher, std::int64_t initial_capacity, HashTableStats& stats) {
+               const KeyHasher& hasher, std::int64_t initial_capacity, HashTableStats& stats,
+               const std::int64_t* ids = nullptr) {
         if (num_keys < 1 || num_keys > 2) {
             throw InvalidArgument("hash table keys must have 1 or 2 columns");
         }
@@ -89,7 +92,7 @@ public:
         for (std::int64_t i = 0; i < num_rows; ++i) {
             std::int64_t row = rows ? rows[i] : i;
             std::int64_t g = group_of_row[static_cast<std::size_t>(i)];
-            row_ids_[static_cast<std::size_t>(cursor[static_cast<std::size_t>(g)]++)] = row;
+            row_ids_[static_cast<std::size_t>(cursor[static_cast<std::size_t>(g)]++)] = ids ? ids[row] : row;
         }
     }
 

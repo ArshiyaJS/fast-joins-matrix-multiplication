@@ -47,7 +47,8 @@ JoinResult simple_hash_join(const JoinInput& input, Diagnostics& diagnostics) {
     if (build.num_rows > 0 && probe.num_rows > 0) {
         // --- Build Phase ---
         timer.start("build");
-        table.build(build.key_cols, build.num_keys, build.rows, build.num_rows, hasher, initial_capacity, stats);
+        table.build(build.key_cols, build.num_keys, build.rows, build.num_rows, hasher, initial_capacity, stats,
+                    build.ids);
         timer.stop("build");
 
         // --- Probe Phase (matches go straight into the sink) ---

@@ -20,8 +20,10 @@ struct JoinSide {
     int num_keys = 1;
     const std::int64_t* rows = nullptr;   // nullptr -> every row 0..num_rows-1
     std::int64_t num_rows = 0;
+    const std::int64_t* ids = nullptr;    // emitted id of row r is ids[r] (nullptr -> r)
 
     std::int64_t row(std::int64_t i) const { return rows ? rows[i] : i; }
+    std::int64_t id(std::int64_t r) const { return ids ? ids[r] : r; }
 };
 
 inline JoinSide make_side(const Relation& rel, const std::vector<std::string>& keys) {
@@ -77,10 +79,11 @@ inline void probe_table(const GroupedHashTable& table, const JoinSide& probe, bo
         }
         const std::int64_t* block = table.group_rows(g);
         std::size_t count = static_cast<std::size_t>(table.group_count(g));
+        std::int64_t probe_id = probe.id(row);
         if (build_is_left) {
-            sink.emit_cross(block, count, &row, 1);
+            sink.emit_cross(block, count, &probe_id, 1);
         } else {
-            sink.emit_cross(&row, 1, block, count);
+            sink.emit_cross(&probe_id, 1, block, count);
         }
     }
 }
