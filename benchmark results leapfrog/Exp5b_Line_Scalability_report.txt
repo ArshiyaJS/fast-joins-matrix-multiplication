@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp5b_Line_Scalability (Q_line)        
+    BENCHMARK REPORT: Exp5b_Line_Scalability (Q_line)
 ============================================================
 
-[Exp5b_Line_Scalability | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0100s | Notes=None
-[Exp5b_Line_Scalability | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0300s | Notes=None
-[Exp5b_Line_Scalability | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0890s | Notes=None
+[Exp5b_Line_Scalability | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0022s | Bag=26 | Unique=16 | Leaps=37 | Order=['X_2', 'X_1', 'X_0'] | Notes=None
+[Exp5b_Line_Scalability | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0130s | Bag=194 | Unique=146 | Leaps=93 | Order=['X_2', 'X_1', 'X_0'] | Notes=None
+[Exp5b_Line_Scalability | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0079s | Bag=1058 | Unique=787 | Leaps=196 | Order=['X_2', 'X_1', 'X_0'] | Notes=None

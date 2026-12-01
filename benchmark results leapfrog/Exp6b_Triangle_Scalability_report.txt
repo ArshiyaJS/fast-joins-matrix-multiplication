@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp6b_Triangle_Scalability (Q_triangle)        
+    BENCHMARK REPORT: Exp6b_Triangle_Scalability (Q_triangle)
 ============================================================
 
-[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0215s | Notes=None
-[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0710s | Notes=None
-[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.1094s | Notes=None
+[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.0061s | Bag=52 | Unique=52 | Leaps=72 | Order=['C', 'B', 'A'] | Notes=None
+[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.0171s | Bag=224 | Unique=224 | Leaps=224 | Order=['A', 'C', 'B'] | Notes=None
+[Exp6b_Triangle_Scalability | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.0266s | Bag=432 | Unique=432 | Leaps=370 | Order=['B', 'C', 'A'] | Notes=None

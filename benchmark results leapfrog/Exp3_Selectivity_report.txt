@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp3_Selectivity (Q_matrix)        
+    BENCHMARK REPORT: Exp3_Selectivity (Q_matrix)
 ============================================================
 
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=22.8293s | Notes=None
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=18.1620s | Notes=None
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=18.0847s | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0714s | Bag=376703 | Unique=150019 | Leaps=773 | Order=['B', 'A', 'C'] | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0768s | Bag=376141 | Unique=149457 | Leaps=783 | Order=['B', 'A', 'C'] | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0733s | Bag=376114 | Unique=149430 | Leaps=781 | Order=['B', 'A', 'C'] | Notes=None

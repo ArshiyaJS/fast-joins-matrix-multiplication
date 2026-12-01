@@ -1,10 +1,10 @@
 ============================================================
-    BENCHMARK REPORT: Exp2_Scalability (Q_matrix)        
+    BENCHMARK REPORT: Exp2_Scalability (Q_matrix)
 ============================================================
 
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0167s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0563s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0664s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.3493s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.1877s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=2.0636s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0021s | Bag=20 | Unique=20 | Leaps=146 | Order=['A', 'B', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0020s | Bag=1264 | Unique=440 | Leaps=39 | Order=['B', 'A', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0068s | Bag=226 | Unique=218 | Leaps=392 | Order=['A', 'B', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0057s | Bag=10392 | Unique=3406 | Leaps=115 | Order=['B', 'A', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0131s | Bag=880 | Unique=864 | Leaps=457 | Order=['B', 'C', 'A'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0117s | Bag=42035 | Unique=13173 | Leaps=208 | Order=['B', 'C', 'A'] | Notes=None

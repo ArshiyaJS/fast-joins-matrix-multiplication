@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp4c_Star_Selectivity (Q_star)        
+    BENCHMARK REPORT: Exp4c_Star_Selectivity (Q_star)
 ============================================================
 
-[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=5260.6183s | Notes=None
-[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=5222.4273s | Notes=None
-[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=5274.9107s | Notes=None
+[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog_improved | Status=PASS | Time=13.4441s | Bag=140326080 | Unique=28888624 | Leaps=94062 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
+[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog_improved | Status=PASS | Time=12.4599s | Bag=140316797 | Unique=28879866 | Leaps=93830 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
+[Exp4c_Star_Selectivity | Q_star] Algo=leapfrog_improved | Status=PASS | Time=24.5716s | Bag=140316545 | Unique=28879650 | Leaps=93806 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None

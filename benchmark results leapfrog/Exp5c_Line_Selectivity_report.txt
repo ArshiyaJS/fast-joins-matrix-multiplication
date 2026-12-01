@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp5c_Line_Selectivity (Q_line)        
+    BENCHMARK REPORT: Exp5c_Line_Selectivity (Q_line)
 ============================================================
 
-[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.7071s | Notes=None
-[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.3688s | Notes=None
-[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.1796s | Notes=None
+[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0243s | Bag=34291 | Unique=6665 | Leaps=220 | Order=['X_1', 'X_2', 'X_0'] | Notes=None
+[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0318s | Bag=10719 | Unique=3589 | Leaps=616 | Order=['X_2', 'X_1', 'X_0'] | Notes=None
+[Exp5c_Line_Selectivity | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0186s | Bag=3380 | Unique=1776 | Leaps=507 | Order=['X_2', 'X_1', 'X_0'] | Notes=None

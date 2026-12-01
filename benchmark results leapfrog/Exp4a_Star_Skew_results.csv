@@ -1,4 +1,4 @@
-experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,num_tuples_N,skew_z
-Exp4a_Star_Skew,Q_star,leapfrog,,PASS,14.87971806526184,64700,0.0,,1000,0.0
-Exp4a_Star_Skew,Q_star,leapfrog,,PASS,4431.952107191086,100405870,0.0,,1000,0.8
-Exp4a_Star_Skew,Q_star,leapfrog,,FAIL,0.0,0,0.0,"Unable to allocate 1.45 GiB for an array with shape (194207538,) and data type int64",1000,1.2
+experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,variable_order,plan_time_sec,sort_time_sec,kernel_time_sec,num_leapfrog_steps,num_hash_terminal_calls,num_factorized_results,num_tuples_N,skew_z
+Exp4a_Star_Skew,Q_star,leapfrog_improved,,PASS,0.2379727999214083,64700,0.0,,"['B', 'val_2', 'val_1', 'id']",2.9001384973526e-06,0.0007687998004257679,0.23651680001057684,7354,6261,62500,1000,0.0
+Exp4a_Star_Skew,Q_star,leapfrog_improved,,PASS,11.257495499914512,100405870,0.0,,"['B', 'val_2', 'val_1', 'id']",5.400041118264198e-06,0.0008655998390167952,11.255474000005051,85288,84607,23849383,1000,0.8
+Exp4a_Star_Skew,Q_star,leapfrog_improved,,PASS,12.696472099982202,194207538,0.0,,"['B', 'val_2', 'val_1', 'id']",3.0999071896076202e-06,0.0005395000334829092,12.695229799952358,98610,98034,31766194,1000,1.2

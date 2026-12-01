@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp6a_Triangle_Skew (Q_triangle)        
+    BENCHMARK REPORT: Exp6a_Triangle_Skew (Q_triangle)
 ============================================================
 
-[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.5930s | Notes=None
-[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.1627s | Notes=None
-[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0798s | Notes=None
+[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.1481s | Bag=1842 | Unique=1842 | Leaps=2102 | Order=['A', 'B', 'C'] | Notes=None
+[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.0380s | Bag=662 | Unique=662 | Leaps=512 | Order=['A', 'B', 'C'] | Notes=None
+[Exp6a_Triangle_Skew | Q_triangle] Algo=leapfrog_improved | Status=PASS | Time=0.0213s | Bag=277 | Unique=277 | Leaps=262 | Order=['C', 'B', 'A'] | Notes=None

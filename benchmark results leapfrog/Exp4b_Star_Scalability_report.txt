@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp4b_Star_Scalability (Q_star)        
+    BENCHMARK REPORT: Exp4b_Star_Scalability (Q_star)
 ============================================================
 
-[Exp4b_Star_Scalability | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.6262s | Notes=None
-[Exp4b_Star_Scalability | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=17.4936s | Notes=None
-[Exp4b_Star_Scalability | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=111.3896s | Notes=None
+[Exp4b_Star_Scalability | Q_star] Algo=leapfrog_improved | Status=PASS | Time=0.0109s | Bag=19586 | Unique=3517 | Leaps=285 | Order=['B', 'val_1', 'val_2', 'id'] | Notes=None
+[Exp4b_Star_Scalability | Q_star] Algo=leapfrog_improved | Status=PASS | Time=0.1104s | Bag=513238 | Unique=111978 | Leaps=2391 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
+[Exp4b_Star_Scalability | Q_star] Algo=leapfrog_improved | Status=PASS | Time=0.5503s | Bag=4306073 | Unique=791364 | Leaps=9262 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None

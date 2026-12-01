@@ -1,4 +1,7 @@
-experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,num_tuples_N,n_B,skew_z
-Exp1_Skew,Q_matrix,leapfrog,,FAIL,0.2369832992553711,10034,0.0,"Length mismatch: got 10034, expected 10200",1000,100,0.0
-Exp1_Skew,Q_matrix,leapfrog,,FAIL,0.600456953048706,130001,0.0,"Length mismatch: got 130001, expected 294776",1000,100,0.8
-Exp1_Skew,Q_matrix,leapfrog,,FAIL,0.4090392589569092,153288,0.0,"Length mismatch: got 153288, expected 452068",1000,100,1.2
+experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,variable_order,plan_time_sec,sort_time_sec,kernel_time_sec,num_leapfrog_steps,num_hash_terminal_calls,num_factorized_results,num_tuples_N,n_B,skew_z
+Exp1_Skew,Q_matrix,pandas,,PASS,0.0031058788299560547,10200,0.0,,,,,,,,,1000,100,0.0
+Exp1_Skew,Q_matrix,leapfrog_improved,,PASS,0.05594140011817217,10200,0.0,,"['B', 'A', 'C']",5.800044164061546e-06,0.0009681000374257565,0.05425800010561943,1190.0,990.0,10034.0,1000,100,0.0
+Exp1_Skew,Q_matrix,pandas,,PASS,0.016590595245361328,294776,0.0,,,,,,,,,1000,100,0.8
+Exp1_Skew,Q_matrix,leapfrog_improved,,PASS,0.09880949999205768,294776,0.0,,"['B', 'A', 'C']",4.500150680541992e-06,0.0004638000391423702,0.09773040004074574,843.0,752.0,130001.0,1000,100,0.8
+Exp1_Skew,Q_matrix,pandas,,PASS,0.02023172378540039,452068,0.0,,,,,,,,,1000,100,1.2
+Exp1_Skew,Q_matrix,leapfrog_improved,,PASS,0.08003979991190135,452068,0.0,,"['B', 'A', 'C']",2.800021320581436e-06,0.00040840008296072483,0.0790661999490112,712.0,654.0,153288.0,1000,100,1.2

@@ -1,4 +1,4 @@
-experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,num_tuples_N,skew_z
-Exp6a_Triangle_Skew,Q_triangle,leapfrog,,PASS,0.593024492263794,1842,0.0,,1000,0.0
-Exp6a_Triangle_Skew,Q_triangle,leapfrog,,PASS,0.16272354125976562,662,0.0,,1000,0.8
-Exp6a_Triangle_Skew,Q_triangle,leapfrog,,PASS,0.07982635498046875,277,0.0,,1000,1.2
+experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,variable_order,plan_time_sec,sort_time_sec,kernel_time_sec,num_leapfrog_steps,num_hash_terminal_calls,num_factorized_results,num_tuples_N,skew_z
+Exp6a_Triangle_Skew,Q_triangle,leapfrog_improved,,PASS,0.14806520007550716,1842,0.0,,"['A', 'B', 'C']",6.600050255656242e-06,0.0013818000443279743,0.14529719995334744,2102,951,1842,1000,0.0
+Exp6a_Triangle_Skew,Q_triangle,leapfrog_improved,,PASS,0.03796930005773902,662,0.0,,"['A', 'B', 'C']",6.400048732757568e-06,0.0008421000093221664,0.035857100039720535,512,200,662,1000,0.8
+Exp6a_Triangle_Skew,Q_triangle,leapfrog_improved,,PASS,0.02129019983112812,277,0.0,,"['C', 'B', 'A']",5.3998082876205444e-06,0.0007686999160796404,0.01856589992530644,262,100,277,1000,1.2

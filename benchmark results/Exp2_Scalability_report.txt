@@ -2,9 +2,15 @@
     BENCHMARK REPORT: Exp2_Scalability (Q_matrix)        
 ============================================================
 
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.0204s | Notes=None
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0123s | Notes=Length mismatch: got 440, expected 1264
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0416s | Notes=Length mismatch: got 218, expected 226
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0353s | Notes=Length mismatch: got 3406, expected 10392
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0837s | Notes=Length mismatch: got 864, expected 880
-[Exp2_Scalability | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0717s | Notes=Length mismatch: got 13173, expected 42035
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0026s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0020s | Bag=20 | Unique=20 | Leaps=146 | Order=['A', 'B', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0025s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0021s | Bag=1264 | Unique=440 | Leaps=39 | Order=['B', 'A', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0022s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0067s | Bag=226 | Unique=218 | Leaps=392 | Order=['A', 'B', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0023s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0053s | Bag=10392 | Unique=3406 | Leaps=115 | Order=['B', 'A', 'C'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0024s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0137s | Bag=880 | Unique=864 | Leaps=457 | Order=['B', 'C', 'A'] | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0042s | Notes=None
+[Exp2_Scalability | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0109s | Bag=42035 | Unique=13173 | Leaps=208 | Order=['B', 'C', 'A'] | Notes=None

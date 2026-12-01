@@ -1,4 +1,4 @@
-experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,num_tuples_N,skew_z
-Exp5b_Line_Scalability,Q_line,leapfrog,,PASS,0.009975671768188477,26,0.0,,50,1.0
-Exp5b_Line_Scalability,Q_line,leapfrog,,PASS,0.03000783920288086,194,0.0,,150,1.0
-Exp5b_Line_Scalability,Q_line,leapfrog,,PASS,0.08899927139282227,1058,0.0,,300,1.0
+experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,variable_order,plan_time_sec,sort_time_sec,kernel_time_sec,num_leapfrog_steps,num_hash_terminal_calls,num_factorized_results,num_tuples_N,skew_z
+Exp5b_Line_Scalability,Q_line,leapfrog_improved,,PASS,0.002194599946960807,26,0.0,,"['X_2', 'X_1', 'X_0']",4.399800673127174e-06,0.0005106001626700163,0.000954299932345748,37,3,16,50,1.0
+Exp5b_Line_Scalability,Q_line,leapfrog_improved,,PASS,0.012961999978870153,194,0.0,,"['X_2', 'X_1', 'X_0']",6.00004568696022e-06,0.0006081999745219946,0.011203299975022674,93,23,146,150,1.0
+Exp5b_Line_Scalability,Q_line,leapfrog_improved,,PASS,0.007917799986898899,1058,0.0,,"['X_2', 'X_1', 'X_0']",6.200047209858894e-06,0.0006793998181819916,0.006210300140082836,196,35,787,300,1.0

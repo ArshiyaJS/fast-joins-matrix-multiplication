@@ -2,6 +2,9 @@
     BENCHMARK REPORT: Exp3_Selectivity (Q_matrix)        
 ============================================================
 
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.4056s | Notes=Length mismatch: got 150019, expected 376703
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.3884s | Notes=Length mismatch: got 149457, expected 376141
-[Exp3_Selectivity | Q_matrix] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.4111s | Notes=Length mismatch: got 149430, expected 376114
+[Exp3_Selectivity | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0209s | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0780s | Bag=376703 | Unique=150019 | Leaps=773 | Order=['B', 'A', 'C'] | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0177s | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0739s | Bag=376141 | Unique=149457 | Leaps=783 | Order=['B', 'A', 'C'] | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=pandas       | Partitions=N/A | Status=PASS | Time=0.0189s | Notes=None
+[Exp3_Selectivity | Q_matrix] Algo=leapfrog_improved | Status=PASS | Time=0.0779s | Bag=376114 | Unique=149430 | Leaps=781 | Order=['B', 'A', 'C'] | Notes=None

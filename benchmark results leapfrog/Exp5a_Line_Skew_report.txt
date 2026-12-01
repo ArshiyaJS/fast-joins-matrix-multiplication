@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp5a_Line_Skew (Q_line)        
+    BENCHMARK REPORT: Exp5a_Line_Skew (Q_line)
 ============================================================
 
-[Exp5a_Line_Skew | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=1.0517s | Notes=None
-[Exp5a_Line_Skew | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.3943s | Notes=None
-[Exp5a_Line_Skew | Q_line] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=0.3291s | Notes=None
+[Exp5a_Line_Skew | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.1213s | Bag=10034 | Unique=9833 | Leaps=1191 | Order=['X_1', 'X_2', 'X_0'] | Notes=None
+[Exp5a_Line_Skew | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0375s | Bag=10682 | Unique=3440 | Leaps=769 | Order=['X_2', 'X_1', 'X_0'] | Notes=None
+[Exp5a_Line_Skew | Q_line] Algo=leapfrog_improved | Status=PASS | Time=0.0223s | Bag=10786 | Unique=2691 | Leaps=455 | Order=['X_2', 'X_1', 'X_0'] | Notes=None

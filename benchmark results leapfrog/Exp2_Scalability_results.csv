@@ -1,7 +1,7 @@
-experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,num_tuples_N,n_B,skew_z
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,0.016663312911987305,20,0.0,,50,100,0.0
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,0.056273460388183594,1264,0.0,,50,100,1.2
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,0.06641125679016113,226,0.0,,150,100,0.0
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,0.3492929935455322,10392,0.0,,150,100,1.2
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,0.18769502639770508,880,0.0,,300,100,0.0
-Exp2_Scalability,Q_matrix,leapfrog,,PASS,2.063568592071533,42035,0.0,,300,100,1.2
+experiment,topology,algorithm,num_partitions,status,execution_time_sec,output_rows,partition_skew_metric,error,variable_order,plan_time_sec,sort_time_sec,kernel_time_sec,num_leapfrog_steps,num_hash_terminal_calls,num_factorized_results,num_tuples_N,n_B,skew_z
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.002140600234270096,20,0.0,,"['A', 'B', 'C']",2.800021320581436e-06,0.00021440000273287296,0.0014963001012802124,146,16,20,50,100,0.0
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.001954300096258521,1264,0.0,,"['B', 'A', 'C']",3.2999087125062943e-06,0.00021520000882446766,0.001329400110989809,39,31,440,50,100,1.2
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.006789299892261624,226,0.0,,"['A', 'B', 'C']",4.00003045797348e-06,0.00026139989495277405,0.006062099942937493,392,114,218,150,100,0.0
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.005719400243833661,10392,0.0,,"['B', 'A', 'C']",2.8999056667089462e-06,0.0002272001001983881,0.005100700072944164,115,98,3406,150,100,1.2
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.013080399949103594,880,0.0,,"['B', 'C', 'A']",2.7997884899377823e-06,0.0003635999746620655,0.012211499968543649,457,279,864,300,100,0.0
+Exp2_Scalability,Q_matrix,leapfrog_improved,,PASS,0.011720099952071905,42035,0.0,,"['B', 'C', 'A']",2.8999056667089462e-06,0.0002794000320136547,0.010961600113660097,208,185,13173,300,100,1.2

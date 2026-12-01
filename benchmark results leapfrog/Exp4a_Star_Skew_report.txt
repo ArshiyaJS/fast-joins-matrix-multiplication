@@ -1,7 +1,7 @@
 ============================================================
-    BENCHMARK REPORT: Exp4a_Star_Skew (Q_star)        
+    BENCHMARK REPORT: Exp4a_Star_Skew (Q_star)
 ============================================================
 
-[Exp4a_Star_Skew | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=14.8797s | Notes=None
-[Exp4a_Star_Skew | Q_star] Algo=leapfrog     | Partitions=N/A | Status=PASS | Time=4431.9521s | Notes=None
-[Exp4a_Star_Skew | Q_star] Algo=leapfrog     | Partitions=N/A | Status=FAIL | Time=0.0000s | Notes=Unable to allocate 1.45 GiB for an array with shape (194207538,) and data type int64
+[Exp4a_Star_Skew | Q_star] Algo=leapfrog_improved | Status=PASS | Time=0.2380s | Bag=64700 | Unique=62500 | Leaps=7354 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
+[Exp4a_Star_Skew | Q_star] Algo=leapfrog_improved | Status=PASS | Time=11.2575s | Bag=100405870 | Unique=23849383 | Leaps=85288 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
+[Exp4a_Star_Skew | Q_star] Algo=leapfrog_improved | Status=PASS | Time=12.6965s | Bag=194207538 | Unique=31766194 | Leaps=98610 | Order=['B', 'val_2', 'val_1', 'id'] | Notes=None
