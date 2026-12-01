@@ -1,0 +1,31 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "fastjoins"
+version = "0.1.0"
+description = "C++ join baselines (hash, sort-merge, Leapfrog Triejoin) driven from Python"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "pyarrow>=14"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.3", "hypothesis>=6.100", "duckdb>=1.0"]
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.20"
+cmake.build-type = "Release"
+build-dir = "build/{wheel_tag}-{build_type}"
+wheel.packages = ["python/fastjoins"]
+editable.mode = "redirect"
+editable.rebuild = false
+
+# --- Windows: clang-cl through Ninja (run from scripts/dev_shell.ps1) ---
+[[tool.scikit-build.overrides]]
+if.platform-system = "win32"
+cmake.args = ["-G", "Ninja"]
+cmake.define = { CMAKE_CXX_COMPILER = "clang-cl" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests/core"]
