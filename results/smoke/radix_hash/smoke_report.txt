@@ -1,0 +1,57 @@
+==============================================================================
+SMOKE BATCH REPORT: radix_hash
+==============================================================================
+Generated:   2026-12-01T15:08:43
+Purpose:     sanity check (gate G3), laptop timings are NOT results
+Params:      {}   threads=1   warm-up=1   repeats=3
+Wall time:   522.0s
+
+Machine:
+  hostname         arsh
+  os               Windows-11-10.0.26200-SP0
+  python           3.13.2
+  numpy            2.5.5
+  pandas           3.1.2
+  logical_cores    22
+  duckdb           2.0.1
+  cpu              Intel(R) Core(TM) Ultra 9 185H
+  physical_cores   16
+  l2_cache_kb      18432
+  l3_cache_kb      24576
+  ram_gb           31.7
+  power_plan       Acer
+  build            {'compiler': 'Clang 19.1.5', 'build_type': 'Release', 'native_arch': True, 'openmp': True, 'cplusplus': 202002, 'logical_cores': 22}
+  git_hash         c1336aee27be09f836328a67b924a8f5881525db
+  omp_num_threads  
+
+Summary: {'PASS': 432}
+
+------------------------------------------------------------------------------
+Pass / fail by shape and mode
+------------------------------------------------------------------------------
+mode      count materialise
+shape                      
+line      54/54       54/54
+matrix    54/54       54/54
+star      54/54       54/54
+triangle  54/54       54/54
+
+------------------------------------------------------------------------------
+Rough median total time (s) by shape, mode and N
+------------------------------------------------------------------------------
+mode            count  materialise
+shape    N                        
+line     1000  0.0040       0.0072
+         10000 0.2294       0.6175
+matrix   1000  0.0010       0.0020
+         10000 0.0012       0.1318
+star     1000  0.0030       0.0589
+         10000 0.2750       0.3202
+triangle 1000  0.0056       0.0055
+         10000 0.2828       0.2953
+
+------------------------------------------------------------------------------
+Failures and errors (0)
+------------------------------------------------------------------------------
+  none
+
