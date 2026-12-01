@@ -115,7 +115,7 @@ JoinResult debug_nested_loop_multiway(const JoinInput& input, Diagnostics& diagn
         std::vector<std::int64_t> binding(variables.size());
         std::vector<char> bound(variables.size());
         while (true) {
-            std::fill(bound.begin(), bound.end(), 0);
+            std::fill(bound.begin(), bound.end(), static_cast<char>(0));
             bool consistent = true;
             for (std::size_t r = 0; r < relations.size() && consistent; ++r) {
                 const Relation& rel = relations[r];
